@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PromptForge | GPT-2 Fine-Tuned Text Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page-noise" aria-hidden="true"></div>
+    <main class="shell">
+        <section class="intro">
+            <p class="eyebrow">Fine-tuned GPT-2 demo</p>
+            <h1>Train on your writing. Generate on demand.</h1>
+            <p class="lede">
+                This interface sends prompts to a fine-tuned GPT-2 model hosted on Hugging Face,
+                while the frontend stays lightweight enough for a direct Vercel deploy.
+            </p>
+
+            <div class="pill-row">
+                <span class="pill">Custom dataset</span>
+                <span class="pill">GPT-2 fine-tuning</span>
+                <span class="pill">Vercel ready</span>
+            </div>
+
+            <div class="reference-card">
+                <p class="reference-title">Reference flow</p>
+                <p>Fine-tune locally or in Colab, push the model to Hugging Face, then use this UI as the hosted prompt surface.</p>
+            </div>
+        </section>
+
+        <section class="studio">
+            <form id="generator-form" class="panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-label">Prompt</p>
+                        <h2>Generation Console</h2>
+                    </div>
+                    <button type="button" id="sample-btn" class="ghost-btn">Use sample</button>
+                </div>
+
+                <label class="field">
+                    <span>Prompt text</span>
+                    <textarea
+                        id="prompt"
+                        name="prompt"
+                        rows="8"
+                        placeholder="Prompt: Describe a rainy evening in Mumbai.
+Completion:"
+                        required
+                    ></textarea>
+                </label>
+
+                <div class="controls">
+                    <label class="field compact">
+                        <span>Max tokens</span>
+                        <input id="maxTokens" type="number" min="32" max="220" value="120">
+                    </label>
+                    <label class="field compact">
+                        <span>Temperature</span>
+                        <input id="temperature" type="number" min="0.2" max="1.5" step="0.1" value="0.9">
+                    </label>
+                    <label class="field compact">
+                        <span>Top-p</span>
+                        <input id="topP" type="number" min="0.1" max="1" step="0.05" value="0.95">
+                    </label>
+                </div>
+
+                <button id="generate-btn" type="submit" class="primary-btn">
+                    <span class="btn-copy">Generate Text</span>
+                    <span class="btn-loader hidden" aria-hidden="true"></span>
+                </button>
+
+                <p id="status" class="status hidden" aria-live="polite"></p>
+            </form>
+
+            <section class="panel output-panel">
+                <div class="panel-header">
+                    <div>
+                        <p class="panel-label">Output</p>
+                        <h2>Model Response</h2>
+                    </div>
+                    <button type="button" id="copy-btn" class="ghost-btn" disabled>Copy</button>
+                </div>
+
+                <pre id="output" class="output">Your generated continuation will appear here.</pre>
+            </section>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
